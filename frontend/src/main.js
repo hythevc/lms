@@ -1,4 +1,5 @@
 import './index.css'
+import './styles/sta-brand-tokens.css'
 import translationPlugin, { loadTranslations } from './translation'
 import { createApp, watch } from 'vue'
 import router from './router'

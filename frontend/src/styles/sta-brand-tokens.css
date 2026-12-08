@@ -1,0 +1,555 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * Sales Tools Academy brand tokens for Frappe Learning.
+ *
+ * Copyright (C) 2026 Sales Tools Academy contributors
+ *
+ * This file is part of a fork of Frappe Learning
+ * (https://github.com/frappe/lms), which is licensed under the GNU
+ * Affero General Public License v3.0 or later. Upstream copyright
+ * and attribution notices in this repository remain intact.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * How this works
+ * --------------
+ * frappe-ui 1.0 (see frappe-ui/tailwind/plugin.js) emits every semantic
+ * token as a CSS custom property:
+ *
+ *   addBase({
+ *     ':root': cssVariables.light,            // --surface-*, --ink-*, …
+ *     '[data-theme="dark"]': cssVariables.dark,
+ *   })
+ *
+ * Tailwind utilities then consume those variables
+ * (`bg-surface-base` → `background-color: var(--surface-base)`), as do
+ * radius (`rounded-4` → `var(--radius-4)`) and elevation
+ * (`shadow-md` → `var(--elevation-md)`).
+ *
+ * This stylesheet is imported once from `frontend/src/main.js`, after
+ * `index.css` (which pulls in `frappe-ui/style.css`). Same specificity,
+ * later source: every mapping below wins without touching upstream
+ * components, templates, or frappe-ui files.
+ *
+ * Edit the `--sta-*` tokens at the top of each theme. The frappe-ui
+ * mappings underneath only read those names.
+ *
+ * Typeface: Inter Variable (OFL-1.1), already bundled by frappe-ui as
+ * InterVar. No extra webfont request, no third-party trademarks.
+ */
+
+/* token-exempt-start: STA brand palette — hex is the source of truth for this overlay */
+
+:root {
+	/* Colour — primary / accent
+	   One confident teal. 8.14:1 on white (WCAG AA body). */
+	--sta-primary: #0e5a4a;
+	--sta-primary-hover: #0c4c3f;
+	--sta-primary-strong: #083229;
+	--sta-primary-soft: #bcd1cc;
+	--sta-primary-muted: #d8e5e2;
+	--sta-primary-wash: #ecf2f1;
+	--sta-on-primary: #ffffff;
+
+	/* Colour — surfaces (clean white base, cool green-gray tints) */
+	--sta-surface-base: #ffffff;
+	--sta-surface-muted: #f5f7f6;
+	--sta-surface-subtle: #eef1f0;
+	--sta-surface-sunken: #e4e9e7;
+	--sta-surface-strong: #101816;
+	--sta-surface-sidebar: #f3f7f5;
+
+	/* Colour — text (high-contrast, teal-neutral) */
+	--sta-ink-strong: #0e1614;
+	--sta-ink-body: #15201c;
+	--sta-ink-secondary: #2f403b;
+	--sta-ink-muted: #3f534d;
+	--sta-ink-subtle: #5a7069;
+	--sta-ink-faint: #8a9c96;
+	--sta-ink-inverse: #ffffff;
+
+	/* Colour — borders */
+	--sta-border-subtle: #e4e9e7;
+	--sta-border: #d3dad7;
+	--sta-border-strong: #a8b5b0;
+
+	/* Colour — states (semantic, not the primary) */
+	--sta-danger: #b42318;
+	--sta-danger-soft: #fef3f2;
+	--sta-success: #067647;
+	--sta-success-soft: #ecfdf3;
+	--sta-warning: #b54708;
+	--sta-warning-soft: #fffaeb;
+
+	/* Type — Inter Variable, already loaded by frappe-ui/style.css */
+	--sta-font-sans: InterVar, Inter, ui-sans-serif, system-ui, sans-serif;
+	--sta-weight-regular: 420;
+	--sta-weight-medium: 500;
+	--sta-weight-semibold: 600;
+	--sta-weight-bold: 700;
+	--sta-leading-tight: 1.4;
+	--sta-leading-body: 1.55;
+	--sta-tracking: 0.01em;
+
+	/* Type scale (px), named so a future brand guide can retune one place.
+	   Sizes match frappe-ui 1.0; leading is slightly more open. */
+	--sta-text-2xs: 11px;
+	--sta-text-xs: 12px;
+	--sta-text-sm: 13px;
+	--sta-text-base: 14px;
+	--sta-text-md: 15px;
+	--sta-text-lg: 16px;
+	--sta-text-xl: 17px;
+	--sta-text-2xl: 18px;
+	--sta-text-3xl: 20px;
+	--sta-text-4xl: 24px;
+	--sta-text-5xl: 26px;
+	--sta-text-6xl: 28px;
+	--sta-text-7xl: 32px;
+	--sta-text-8xl: 40px;
+	--sta-text-9xl: 44px;
+	--sta-text-10xl: 48px;
+	--sta-text-11xl: 52px;
+	--sta-text-12xl: 56px;
+
+	/* Radii — modest, stepped. Pills stay fully round. */
+	--sta-radius-0: 0px;
+	--sta-radius-1: 4px;
+	--sta-radius-2: 4px;
+	--sta-radius-3: 6px;
+	--sta-radius-4: 6px;
+	--sta-radius-5: 8px;
+	--sta-radius-6: 10px;
+	--sta-radius-7: 12px;
+	--sta-radius-8: 16px;
+	--sta-radius-9: 100px;
+	--sta-radius-full: 9999px;
+	--sta-radius-none: 0px;
+}
+
+[data-theme='dark'] {
+	--sta-primary: #4ec4ab;
+	--sta-primary-hover: #6ad4be;
+	--sta-primary-strong: #7bdbc8;
+	--sta-primary-soft: #1a3d36;
+	--sta-primary-muted: #16332d;
+	--sta-primary-wash: #132824;
+	--sta-on-primary: #0e1614;
+
+	--sta-surface-base: #121918;
+	--sta-surface-muted: #1a2320;
+	--sta-surface-subtle: #222c28;
+	--sta-surface-sunken: #2a3632;
+	--sta-surface-strong: #f2f6f4;
+	--sta-surface-sidebar: #161e1c;
+
+	--sta-ink-strong: #f2f6f4;
+	--sta-ink-body: #e2eae6;
+	--sta-ink-secondary: #c5d2cc;
+	--sta-ink-muted: #b7c6c0;
+	--sta-ink-subtle: #8a9c96;
+	--sta-ink-faint: #5a7069;
+	--sta-ink-inverse: #121918;
+
+	--sta-border-subtle: #2a3632;
+	--sta-border: #3a4a44;
+	--sta-border-strong: #5a7069;
+
+	--sta-danger: #f97066;
+	--sta-danger-soft: #3b1511;
+	--sta-success: #75e0a7;
+	--sta-success-soft: #0f2e22;
+	--sta-warning: #fdb022;
+	--sta-warning-soft: #3b2a0e;
+}
+
+/* token-exempt-end */
+
+/* ------------------------------------------------------------------ */
+/* Map STA tokens → frappe-ui CSS variables the LMS actually consumes */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-theme='dark'] {
+	/* Surfaces — gray ramp + chrome */
+	--surface-base: var(--sta-surface-base);
+	--surface-gray-1: var(--sta-surface-muted);
+	--surface-gray-2: var(--sta-surface-subtle);
+	--surface-gray-3: var(--sta-surface-sunken);
+	--surface-gray-4: var(--sta-border);
+	--surface-gray-5: var(--sta-border-strong);
+	--surface-gray-6: var(--sta-ink-subtle);
+	--surface-gray-7: var(--sta-ink-muted);
+	--surface-gray-8: var(--sta-ink-secondary);
+	--surface-gray-9: var(--sta-ink-body);
+	--surface-gray-10: var(--sta-surface-strong);
+	--surface-sidebar: var(--sta-surface-sidebar);
+	--surface-elevation-1: var(--sta-surface-base);
+	--surface-elevation-2: var(--sta-surface-base);
+	--surface-elevation-3: var(--sta-surface-base);
+
+	--surface-alpha-base: color-mix(
+		in srgb,
+		var(--sta-surface-base) 92%,
+		transparent
+	);
+	--surface-alpha-gray-1: color-mix(
+		in srgb,
+		var(--sta-surface-muted) 88%,
+		transparent
+	);
+	--surface-alpha-gray-2: color-mix(
+		in srgb,
+		var(--sta-surface-subtle) 80%,
+		transparent
+	);
+	--surface-alpha-sidebar: color-mix(
+		in srgb,
+		var(--sta-surface-sidebar) 92%,
+		transparent
+	);
+	--surface-alpha-elevation-1: color-mix(
+		in srgb,
+		var(--sta-surface-base) 96%,
+		transparent
+	);
+	--surface-alpha-elevation-2: color-mix(
+		in srgb,
+		var(--sta-surface-base) 96%,
+		transparent
+	);
+	--surface-alpha-elevation-3: color-mix(
+		in srgb,
+		var(--sta-surface-base) 96%,
+		transparent
+	);
+
+	/* Text — gray ramp. ink-gray-4/5 are lifted so secondary copy meets AA. */
+	--ink-base: var(--sta-ink-inverse);
+	--ink-gray-1: var(--sta-surface-sunken);
+	--ink-gray-2: var(--sta-border);
+	--ink-gray-3: var(--sta-border-strong);
+	--ink-gray-4: var(--sta-ink-subtle);
+	--ink-gray-5: var(--sta-ink-muted);
+	--ink-gray-6: var(--sta-ink-secondary);
+	--ink-gray-7: var(--sta-ink-secondary);
+	--ink-gray-8: var(--sta-ink-body);
+	--ink-gray-9: var(--sta-ink-strong);
+
+	/* Borders — gray ramp */
+	--outline-base: var(--sta-surface-base);
+	--outline-gray-1: var(--sta-border-subtle);
+	--outline-gray-2: var(--sta-border);
+	--outline-gray-3: var(--sta-border-strong);
+	--outline-gray-4: var(--sta-ink-subtle);
+	--outline-gray-5: var(--sta-ink-muted);
+	--outline-gray-6: var(--sta-ink-secondary);
+	--outline-gray-7: var(--sta-ink-body);
+	--outline-gray-8: var(--sta-ink-strong);
+	--outline-gray-9: var(--sta-ink-strong);
+	--outline-elevation-1: var(--sta-border-subtle);
+	--outline-elevation-2: var(--sta-border);
+	--outline-alpha-gray-1: color-mix(
+		in srgb,
+		var(--sta-border-subtle) 80%,
+		transparent
+	);
+	--outline-alpha-gray-2: color-mix(
+		in srgb,
+		var(--sta-border) 80%,
+		transparent
+	);
+
+	/* Primary / accent — frappe-ui's blue family is the interactive colour
+	   (links, selected rows, info badges, solid-blue actions). Teal is
+	   remapped onto the same ramp so course-gradient-teal stays on-brand. */
+	--surface-blue-1: var(--sta-primary-wash);
+	--surface-blue-2: var(--sta-primary-muted);
+	--surface-blue-3: var(--sta-primary-soft);
+	--surface-blue-4: var(--sta-primary-soft);
+	--surface-blue-5: var(--sta-primary);
+	--surface-blue-6: var(--sta-primary);
+	--surface-blue-7: var(--sta-primary-hover);
+	--surface-blue-8: var(--sta-primary-hover);
+	--surface-blue-9: var(--sta-primary-strong);
+	--surface-blue-10: var(--sta-primary-strong);
+	--ink-blue-1: var(--sta-primary-muted);
+	--ink-blue-2: var(--sta-primary-soft);
+	--ink-blue-3: var(--sta-primary-soft);
+	--ink-blue-4: var(--sta-primary);
+	--ink-blue-5: var(--sta-primary);
+	--ink-blue-6: var(--sta-primary-hover);
+	--ink-blue-7: var(--sta-primary-hover);
+	--ink-blue-8: var(--sta-primary-strong);
+	--ink-blue-9: var(--sta-primary-strong);
+	--ink-blue-link: var(--sta-primary);
+	--outline-blue-1: var(--sta-primary-muted);
+	--outline-blue-2: var(--sta-primary-soft);
+	--outline-blue-3: var(--sta-primary-soft);
+	--outline-blue-4: var(--sta-primary);
+	--outline-blue-5: var(--sta-primary);
+	--outline-blue-6: var(--sta-primary-hover);
+	--outline-blue-7: var(--sta-primary-hover);
+	--outline-blue-8: var(--sta-primary-strong);
+	--outline-blue-9: var(--sta-primary-strong);
+	--outline-blue-10: var(--sta-primary-strong);
+
+	--surface-teal-1: var(--sta-primary-wash);
+	--surface-teal-2: var(--sta-primary-muted);
+	--surface-teal-3: var(--sta-primary-soft);
+	--surface-teal-4: var(--sta-primary-soft);
+	--surface-teal-5: var(--sta-primary);
+	--surface-teal-6: var(--sta-primary);
+	--surface-teal-7: var(--sta-primary-hover);
+	--surface-teal-8: var(--sta-primary-hover);
+	--surface-teal-9: var(--sta-primary-strong);
+	--surface-teal-10: var(--sta-primary-strong);
+	--ink-teal-1: var(--sta-primary-muted);
+	--ink-teal-2: var(--sta-primary-soft);
+	--ink-teal-3: var(--sta-primary-soft);
+	--ink-teal-4: var(--sta-primary);
+	--ink-teal-5: var(--sta-primary);
+	--ink-teal-6: var(--sta-primary-hover);
+	--ink-teal-7: var(--sta-primary-hover);
+	--ink-teal-8: var(--sta-primary-strong);
+	--ink-teal-9: var(--sta-primary-strong);
+	--outline-teal-1: var(--sta-primary-muted);
+	--outline-teal-2: var(--sta-primary-soft);
+	--outline-teal-3: var(--sta-primary-soft);
+	--outline-teal-4: var(--sta-primary);
+	--outline-teal-5: var(--sta-primary);
+	--outline-teal-6: var(--sta-primary-hover);
+	--outline-teal-7: var(--sta-primary-hover);
+	--outline-teal-8: var(--sta-primary-strong);
+	--outline-teal-9: var(--sta-primary-strong);
+	--outline-teal-10: var(--sta-primary-strong);
+
+	/* Danger / success / warning — keep hue, retint to STA surfaces */
+	--surface-red-1: var(--sta-danger-soft);
+	--ink-red-5: var(--sta-danger);
+	--ink-red-6: var(--sta-danger);
+	--outline-red-4: var(--sta-danger);
+	--surface-green-1: var(--sta-success-soft);
+	--ink-green-5: var(--sta-success);
+	--ink-green-6: var(--sta-success);
+	--outline-green-4: var(--sta-success);
+	--surface-amber-1: var(--sta-warning-soft);
+	--ink-amber-5: var(--sta-warning);
+	--ink-amber-6: var(--sta-warning);
+	--outline-amber-4: var(--sta-warning);
+
+	/* Radii — --radius-N is what `rounded-N` reads */
+	--radius-0: var(--sta-radius-0);
+	--radius-1: var(--sta-radius-1);
+	--radius-2: var(--sta-radius-2);
+	--radius-3: var(--sta-radius-3);
+	--radius-4: var(--sta-radius-4);
+	--radius-5: var(--sta-radius-5);
+	--radius-6: var(--sta-radius-6);
+	--radius-7: var(--sta-radius-7);
+	--radius-8: var(--sta-radius-8);
+	--radius-9: var(--sta-radius-9);
+	--radius-full: var(--sta-radius-full);
+	--radius-none: var(--sta-radius-none);
+
+	/* Shadows — soft, low-opacity ink. `shadow-*` → var(--elevation-*) */
+	--elevation-sm:
+		0 1px 2px color-mix(in srgb, var(--sta-ink-strong) 6%, transparent);
+	--elevation-base:
+		0 1px 2px color-mix(in srgb, var(--sta-ink-strong) 6%, transparent),
+		0 1px 3px color-mix(in srgb, var(--sta-ink-strong) 8%, transparent);
+	--elevation-md:
+		0 2px 4px color-mix(in srgb, var(--sta-ink-strong) 6%, transparent),
+		0 4px 12px color-mix(in srgb, var(--sta-ink-strong) 8%, transparent);
+	--elevation-lg:
+		0 4px 8px color-mix(in srgb, var(--sta-ink-strong) 6%, transparent),
+		0 12px 24px color-mix(in srgb, var(--sta-ink-strong) 8%, transparent);
+	--elevation-xl:
+		0 8px 16px color-mix(in srgb, var(--sta-ink-strong) 6%, transparent),
+		0 20px 32px color-mix(in srgb, var(--sta-ink-strong) 8%, transparent);
+	--elevation-2xl:
+		0 12px 24px color-mix(in srgb, var(--sta-ink-strong) 8%, transparent),
+		0 32px 48px color-mix(in srgb, var(--sta-ink-strong) 10%, transparent);
+
+	/* Focus rings — outline, not box-shadow (frappe-ui ADR-0005) */
+	--focus-outline-default: 2px solid
+		color-mix(in srgb, var(--sta-primary) 55%, transparent);
+	--focus-outline-blue: 2px solid
+		color-mix(in srgb, var(--sta-primary) 70%, transparent);
+	--focus-outline-red: 2px solid
+		color-mix(in srgb, var(--sta-danger) 70%, transparent);
+	--focus-outline-green: 2px solid
+		color-mix(in srgb, var(--sta-success) 70%, transparent);
+	--focus-outline-amber: 2px solid
+		color-mix(in srgb, var(--sta-warning) 70%, transparent);
+}
+
+[data-theme='dark'] {
+	--focus-outline-default: 3px solid
+		color-mix(in srgb, var(--sta-primary) 55%, transparent);
+	--focus-outline-blue: 3px solid
+		color-mix(in srgb, var(--sta-primary) 70%, transparent);
+	--focus-outline-red: 3px solid
+		color-mix(in srgb, var(--sta-danger) 70%, transparent);
+	--focus-outline-green: 3px solid
+		color-mix(in srgb, var(--sta-success) 70%, transparent);
+	--focus-outline-amber: 3px solid
+		color-mix(in srgb, var(--sta-warning) 70%, transparent);
+}
+
+/* Font family. frappe-ui sets `html { font-family: InterVar, … }` as a
+   literal in the Tailwind base layer, not a CSS variable. Re-declare so
+   `--sta-font-sans` is the single switch. */
+html {
+	font-family: var(--sta-font-sans);
+	font-optical-sizing: auto;
+}
+
+/* Type scale. frappe-ui compiles sizes into utility classes
+   (`text-base` → `font-size: 14px`), not CSS variables, so the utilities
+   themselves are remapped onto `--sta-text-*`. Component classes
+   (`text-base-medium`) ship the same size with a different weight. */
+:is(.text-2xs, .text-2xs-medium, .text-2xs-semibold, .text-2xs-bold) {
+	font-size: var(--sta-text-2xs);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-xs, .text-xs-medium, .text-xs-semibold, .text-xs-bold) {
+	font-size: var(--sta-text-xs);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-sm, .text-sm-medium, .text-sm-semibold, .text-sm-bold) {
+	font-size: var(--sta-text-sm);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-base, .text-base-medium, .text-base-semibold, .text-base-bold) {
+	font-size: var(--sta-text-base);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-md, .text-md-medium, .text-md-semibold, .text-md-bold) {
+	font-size: var(--sta-text-md);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-lg, .text-lg-medium, .text-lg-semibold, .text-lg-bold) {
+	font-size: var(--sta-text-lg);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-xl, .text-xl-medium, .text-xl-semibold, .text-xl-bold) {
+	font-size: var(--sta-text-xl);
+	line-height: var(--sta-leading-tight);
+	letter-spacing: var(--sta-tracking);
+}
+:is(.text-2xl, .text-2xl-medium, .text-2xl-semibold, .text-2xl-bold) {
+	font-size: var(--sta-text-2xl);
+	line-height: var(--sta-leading-tight);
+}
+:is(.text-3xl, .text-3xl-medium, .text-3xl-semibold, .text-3xl-bold) {
+	font-size: var(--sta-text-3xl);
+	line-height: var(--sta-leading-tight);
+}
+:is(.text-4xl, .text-4xl-medium, .text-4xl-semibold, .text-4xl-bold) {
+	font-size: var(--sta-text-4xl);
+	line-height: var(--sta-leading-tight);
+}
+
+:is(
+	.text-p-2xs,
+	.text-p-2xs-medium,
+	.text-p-2xs-semibold,
+	.text-p-2xs-bold
+) {
+	font-size: var(--sta-text-2xs);
+	line-height: var(--sta-leading-body);
+}
+:is(.text-p-xs, .text-p-xs-medium, .text-p-xs-semibold, .text-p-xs-bold) {
+	font-size: var(--sta-text-xs);
+	line-height: var(--sta-leading-body);
+}
+:is(.text-p-sm, .text-p-sm-medium, .text-p-sm-semibold, .text-p-sm-bold) {
+	font-size: var(--sta-text-sm);
+	line-height: var(--sta-leading-body);
+}
+:is(
+	.text-p-base,
+	.text-p-base-medium,
+	.text-p-base-semibold,
+	.text-p-base-bold
+) {
+	font-size: var(--sta-text-base);
+	line-height: var(--sta-leading-body);
+}
+:is(.text-p-md, .text-p-md-medium, .text-p-md-semibold, .text-p-md-bold) {
+	font-size: var(--sta-text-md);
+	line-height: var(--sta-leading-body);
+}
+:is(.text-p-lg, .text-p-lg-medium, .text-p-lg-semibold, .text-p-lg-bold) {
+	font-size: var(--sta-text-lg);
+	line-height: var(--sta-leading-body);
+}
+:is(.text-p-xl, .text-p-xl-medium, .text-p-xl-semibold, .text-p-xl-bold) {
+	font-size: var(--sta-text-xl);
+	line-height: var(--sta-leading-body);
+}
+
+.text-2xs,
+.text-xs,
+.text-sm,
+.text-base,
+.text-md,
+.text-lg,
+.text-xl,
+.text-p-2xs,
+.text-p-xs,
+.text-p-sm,
+.text-p-base,
+.text-p-md,
+.text-p-lg,
+.text-p-xl {
+	font-weight: var(--sta-weight-regular);
+}
+:is(
+	.text-2xs-medium,
+	.text-xs-medium,
+	.text-sm-medium,
+	.text-base-medium,
+	.text-md-medium,
+	.text-lg-medium,
+	.text-xl-medium
+) {
+	font-weight: var(--sta-weight-medium);
+}
+:is(
+	.text-2xs-semibold,
+	.text-xs-semibold,
+	.text-sm-semibold,
+	.text-base-semibold,
+	.text-md-semibold,
+	.text-lg-semibold,
+	.text-xl-semibold
+) {
+	font-weight: var(--sta-weight-semibold);
+}
+:is(
+	.text-2xs-bold,
+	.text-xs-bold,
+	.text-sm-bold,
+	.text-base-bold,
+	.text-md-bold,
+	.text-lg-bold,
+	.text-xl-bold
+) {
+	font-weight: var(--sta-weight-bold);
+}
+
+/* A bare <p> is body copy (frappe-ui sets line-height: 1.5). */
+p:not(:where(.prose, .ProseMirror) *) {
+	line-height: var(--sta-leading-body);
+}
